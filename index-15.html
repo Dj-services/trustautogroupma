@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Auto Group</title>
+<meta name="description" content="Trust Auto Group — quality used cars and trade-ins at 479 Broadway, Lawrence, MA. Call (351) 204-7211.">
+<link rel="icon" href="logo-light.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1a;--bg2:#0c1527;--card:#111c33;--line:#1f2d4d;--blue:#1d4ed8;--blue2:#3b6cff;--txt:#e8edf7;--mut:#93a0ba}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+h1,h2,h3,.brand{font-family:Rajdhani,sans-serif;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1150px;margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,13,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem}
+.brand img{height:38px}
+.links{display:flex;gap:26px;align-items:center;font-size:.92rem;color:var(--mut)}
+.links a:hover{color:#fff}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg2)}
+.lang-toggle button{background:none;border:none;color:var(--mut);font:700 .85rem/1 Inter,sans-serif;letter-spacing:.05em;padding:0 14px;height:34px;cursor:pointer;transition:.2s}
+.lang-toggle button.active{background:var(--blue);color:#fff}
+.lang-toggle button:not(.active):hover{color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue2);outline-offset:-3px}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:13px 26px;border-radius:8px;font-weight:600;transition:.2s;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--blue2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid #3a4a6e}
+.btn.ghost:hover{border-color:var(--blue2)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:90px 0 100px;text-align:center;
+background:radial-gradient(ellipse at 50% 0%,rgba(29,78,216,.35),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,rgba(255,255,255,.015) 80px 82px);pointer-events:none}
+.hero img{width:min(360px,75vw);filter:drop-shadow(0 10px 40px rgba(29,78,216,.35))}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:28px 0 12px;line-height:1.1}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 32px;font-size:1.08rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+/* strip */
+.strip{background:var(--blue);padding:18px 0}
+.strip .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;font-weight:600;font-size:.95rem}
+section{padding:90px 0}
+.head{text-align:center;margin-bottom:50px}
+.tag{color:var(--blue2);font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.head h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 26px;transition:.25s}
+.card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.icon{width:50px;height:50px;border-radius:10px;background:rgba(29,78,216,.15);display:grid;place-items:center;margin-bottom:18px}
+.icon svg{width:26px;height:26px;stroke:var(--blue2);fill:none;stroke-width:2}
+.card h3{font-size:1.4rem;margin-bottom:8px}
+.card p{color:var(--mut);font-size:.95rem}
+/* inventory */
+.inv{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.inv-box{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.inv-box h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:6px 0 14px}
+.inv-box p{color:var(--mut);margin-bottom:26px}
+.steps{display:grid;gap:14px}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step b{font-family:Rajdhani;font-size:1.6rem;color:var(--blue2);line-height:1}
+.step span{color:var(--mut);font-size:.93rem}
+.step strong{display:block;color:var(--txt)}
+/* trade form */
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{font-size:.82rem;color:var(--mut);display:block;margin-bottom:6px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:12px 14px;border-radius:8px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--blue2)}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.3fr;gap:30px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.info h3{font-size:1.5rem;margin-bottom:18px}
+.row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:none}
+.row svg{width:20px;height:20px;stroke:var(--blue2);fill:none;stroke-width:2;flex-shrink:0;margin-top:3px}
+.row small{color:var(--mut);display:block;font-size:.8rem}
+.hours div{display:flex;justify-content:space-between;font-size:.93rem}
+iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:16px;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,340px));gap:24px;justify-content:center}
+.car{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s}
+.car:hover{border-color:var(--blue);transform:translateY(-4px)}
+.car .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.car:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--blue2);color:#fff;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:20px;box-shadow:0 4px 14px rgba(29,78,216,.5)}
+.badge::before{content:"✓ "}
+.badge.b2{top:50px;background:#fff;color:var(--blue);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pc{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.65);font-size:.75rem;padding:4px 9px;border-radius:20px}
+.car .info2{padding:20px 22px}
+.car h3{font-size:1.45rem;line-height:1.15}
+.miles{color:var(--mut);font-size:.9rem;margin:4px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips span{font-size:.75rem;background:rgba(29,78,216,.14);color:#b9c8ff;padding:4px 10px;border-radius:20px}
+.row2{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.price{font-family:Rajdhani;font-weight:700;font-size:1.5rem;color:#fff}
+.more{color:var(--blue2);font-weight:600;font-size:.9rem}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,14,.9);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;max-width:900px;width:100%;max-height:94vh;overflow-y:auto;position:relative}
+.x{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.6);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.gal{position:relative;background:#000;aspect-ratio:4/3;max-height:62vh;width:100%}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.8rem;cursor:pointer;line-height:1}
+.gal .l{left:10px}.gal .r{right:10px}
+.cnt{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);font-size:.8rem;padding:3px 10px;border-radius:20px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px;scrollbar-width:thin;scrollbar-color:#1f2d4d transparent}
+.thumbs img{width:76px;height:56px;object-fit:cover;border-radius:6px;opacity:.5;cursor:pointer;flex-shrink:0;border:2px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--blue2)}
+.mbody{padding:6px 24px 26px}
+.mtop{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.mbody h3{font-size:1.8rem;line-height:1.1}
+.mbody p{color:var(--mut);white-space:pre-line}
+.soc{display:flex;gap:8px}
+.soc a{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;display:grid!important;place-items:center;transition:.2s}
+.soc a:hover{border-color:var(--blue2);background:rgba(29,78,216,.15)}
+.soc svg{width:18px;height:18px;stroke:var(--txt);fill:none;stroke-width:2}
+.soc.foot{justify-content:center;margin-bottom:14px}
+.soc.foot a{width:42px;height:42px}
+.fmsg{margin-top:12px;text-align:center;font-weight:600;min-height:1em}
+.fmsg.ok{color:#5ee08a}.fmsg.err{color:#ff7b7b}
+form{position:relative}
+.ask{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:20px;max-width:none}
+.ask h4{font-family:Rajdhani;font-size:1.15rem;margin-bottom:10px}
+.ask input{margin-bottom:10px}
+.askg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut);font-size:.88rem}
+footer img{height:46px;margin-bottom:12px}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--blue);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 25px rgba(29,78,216,.5)}
+.float svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2}
+.float.wa{bottom:88px;background:#25D366;box-shadow:0 8px 25px rgba(37,211,102,.45)}
+.btn.wa{background:#25D366}.btn.wa:hover{background:#1ebe5a}
+@media(max-width:820px){.links a{display:none}.inv-box,.visit{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:24px}section{padding:70px 0}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#" class="brand"><img src="logo-light.png" alt="Trust Auto Group logo"></a>
+  <div class="links">
+    <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+    <a href="#inventory" data-en="Inventory" data-es="Inventario">Inventory</a>
+    <a href="#trade" style="display:none" data-en="Trade-In" data-es="Trade-In">Trade-In</a>
+    <a href="#visit" data-en="Visit Us" data-es="Visítanos">Visit Us</a>
+    <div class="soc"><a href="https://www.facebook.com/share/1D3bscEWTW/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a><a href="https://instagram.com/trustautogroupmass" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a></div>
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" class="active">EN</button><button type="button" data-lang="es">ES</button></div>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <img src="logo-light.png" alt="Trust Auto Group">
+  <h1 data-en="Quality Used Cars You Can Trust" data-es="Carros Usados de Calidad en los que Puedes Confiar">Quality Used Cars You Can Trust</h1>
+  <p data-en="Honest deals, fair prices and easy trade-ins — right here in Lawrence, MA." data-es="Tratos honestos, precios justos y trade-ins fáciles — aquí mismo en Lawrence, MA.">Honest deals, fair prices and easy trade-ins — right here in Lawrence, MA.</p>
+  <div class="cta">
+    <a href="tel:+13512047211" class="btn" data-en="Call (351) 204-7211" data-es="Llama (351) 204-7211">Call (351) 204-7211</a>
+    <a href="#inventory" class="btn ghost" data-en="View Inventory" data-es="Ver Inventario">View Inventory</a>
+    <a href="#trade" style="display:none" class="btn ghost" data-en="Value My Trade" data-es="Valorar Mi Carro">Value My Trade</a>
+  </div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <span data-en="✓ Fair, Transparent Pricing" data-es="✓ Precios Justos y Claros">✓ Fair, Transparent Pricing</span>
+  <span data-en="✓ Trade-Ins Welcome" data-es="✓ Aceptamos Trade-Ins">✓ Trade-Ins Welcome</span>
+  <span data-en="✓ Se Habla Español" data-es="✓ We Speak English">✓ Se Habla Español</span>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><div class="tag" data-en="What We Do" data-es="Lo Que Hacemos">What We Do</div>
+  <h2 data-en="Driving Made Simple" data-es="Comprar Carro, Fácil">Driving Made Simple</h2></div>
+  <div class="grid">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+      <h3 data-en="Auto Sales" data-es="Venta de Autos">Auto Sales</h3>
+      <p data-en="Hand-picked used vehicles, inspected and ready to drive. Find the right car for your budget." data-es="Vehículos usados seleccionados, inspeccionados y listos para manejar. Encuentra el carro ideal para tu presupuesto.">Hand-picked used vehicles, inspected and ready to drive. Find the right car for your budget.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div>
+      <h3 data-en="Trade-Ins" data-es="Trade-Ins">Trade-Ins</h3>
+      <p data-en="Bring in your current vehicle and get a fair offer toward your next one. Quick and hassle-free." data-es="Trae tu vehículo actual y recibe una oferta justa para tu próximo carro. Rápido y sin complicaciones.">Bring in your current vehicle and get a fair offer toward your next one. Quick and hassle-free.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3 data-en="Honest Service" data-es="Servicio Honesto">Honest Service</h3>
+      <p data-en="No pressure, no games. We explain everything up front so you can buy with confidence." data-es="Sin presión, sin juegos. Te explicamos todo desde el principio para que compres con confianza.">No pressure, no games. We explain everything up front so you can buy with confidence.</p></div>
+  </div>
+</div></section>
+
+<section id="inventory" class="inv"><div class="wrap">
+  <div class="head"><div class="tag" data-en="Inventory" data-es="Inventario">Inventory</div>
+  <h2 data-en="Available Now" data-es="Disponibles Ahora">Available Now</h2></div>
+  <div class="cars" id="cars"></div>
+  <p style="text-align:center;color:var(--mut);margin-top:36px" data-en="Inventory moves fast — follow us for new arrivals." data-es="El inventario se mueve rápido — síguenos para ver lo nuevo.">Inventory moves fast — follow us for new arrivals.</p>
+  <div class="cta" style="margin-top:16px"><a href="https://instagram.com/trustautogroupmass" target="_blank" rel="noopener" class="btn ghost">Instagram</a><a href="https://www.facebook.com/share/1D3bscEWTW/" target="_blank" rel="noopener" class="btn ghost">Facebook</a></div>
+</div></section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeCar()">
+  <div class="mbox">
+    <button class="x" onclick="closeCar()" aria-label="Close">✕</button>
+    <div class="gal"><img id="mimg" alt=""><button class="nav l" onclick="step(-1)">‹</button><button class="nav r" onclick="step(1)">›</button><span class="cnt" id="mcnt"></span></div>
+    <div class="thumbs" id="mthumbs"></div>
+    <div class="mbody">
+      <div class="mtop"><div><h3 id="mtitle"></h3><div class="miles" id="mmiles"></div></div><div class="price" id="mprice"></div></div>
+      <div class="chips" id="mchips"></div>
+      <p id="mdesc"></p>
+      <form class="ask" onsubmit="sendAsk(event)">
+        <h4 data-en="Interested? Send us your info" data-es="¿Te interesa? Envíanos tus datos">Interested? Send us your info</h4>
+        <div class="askg"><input id="an" required data-ph-en="Your name" data-ph-es="Tu nombre" placeholder="Your name"><input id="ap" type="tel" required data-ph-en="Phone" data-ph-es="Teléfono" placeholder="Phone"></div>
+        <input id="am" data-ph-en="Message (optional)" data-ph-es="Mensaje (opcional)" placeholder="Message (optional)">
+        <input name="website" id="ahp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <button class="btn" style="width:100%" data-en="Send" data-es="Enviar">Send</button><div class="fmsg" id="amsg"></div>
+      </form>
+      <div class="cta" style="justify-content:flex-start;margin-top:20px">
+        <a href="tel:+13512047211" class="btn" data-en="Call About This Car" data-es="Llamar Por Este Carro">Call About This Car</a>
+        <a id="mtext" class="btn ghost" data-en="Text Us" data-es="Envíanos Texto">Text Us</a>
+        <a id="mwa" class="btn wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="trade" style="display:none"><div class="wrap">
+  <div class="head"><div class="tag" data-en="Trade-In" data-es="Trade-In">Trade-In</div>
+  <h2 data-en="What's Your Car Worth?" data-es="¿Cuánto Vale Tu Carro?">What's Your Car Worth?</h2></div>
+  <form onsubmit="sendTrade(event)">
+    <div><label data-en="Name" data-es="Nombre">Name</label><input id="n" required></div>
+    <div><label data-en="Phone" data-es="Teléfono">Phone</label><input id="p" type="tel" required></div>
+    <div><label data-en="Year / Make / Model" data-es="Año / Marca / Modelo">Year / Make / Model</label><input id="v" placeholder="2018 Honda Accord" required></div>
+    <div><label data-en="Mileage" data-es="Millaje">Mileage</label><input id="m" placeholder="85,000"></div>
+    <div class="full"><label data-en="Anything else? (condition, what you're looking for)" data-es="¿Algo más? (condición, qué buscas)">Anything else? (condition, what you're looking for)</label><textarea id="x" rows="3"></textarea></div>
+    <input name="website" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="full"><button class="btn" style="width:100%" data-en="Get My Offer" data-es="Recibir Mi Oferta">Get My Offer</button><div class="fmsg" id="tmsg"></div></div>
+  </form>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <div class="head"><div class="tag" data-en="Visit Us" data-es="Visítanos">Visit Us</div>
+  <h2 data-en="Come See Us in Lawrence" data-es="Visítanos en Lawrence">Come See Us in Lawrence</h2></div>
+  <div class="visit">
+    <div class="info">
+      <h3>Trust Auto Group</h3>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><small data-en="Address" data-es="Dirección">Address</small><a href="https://share.google/IKSWtX1g9yGq4Bhkq" target="_blank" rel="noopener">479 Broadway, Lawrence, MA 01841</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+        <div><small data-en="Phone" data-es="Teléfono">Phone</small><a href="tel:+13512047211">(351) 204-7211</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 7.8 19.5z"/></svg>
+        <div><small>WhatsApp</small><a href="https://wa.me/19293969851" target="_blank" rel="noopener">(929) 396-9851</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>
+        <div><small>Facebook</small><a href="https://www.facebook.com/share/1D3bscEWTW/" target="_blank" rel="noopener">Trust Auto Group</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
+        <div><small>Instagram</small><a href="https://instagram.com/trustautogroupmass" target="_blank" rel="noopener">@trustautogroupmass</a></div></div>
+      <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div class="hours" style="flex:1"><small data-en="Hours" data-es="Horario">Hours</small>
+          <div><span data-en="Mon – Sat" data-es="Lun – Sáb">Mon – Sat</span><span>9 AM – 6 PM</span></div>
+          <div><span data-en="Sunday" data-es="Domingo">Sunday</span><span data-en="Closed" data-es="Cerrado">Closed</span></div></div></div>
+      <div class="cta" style="justify-content:flex-start;margin-top:20px">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Trust+Auto+Group,+479+Broadway,+Lawrence,+MA+01841" target="_blank" rel="noopener" class="btn" data-en="Get Directions" data-es="Cómo Llegar">Get Directions</a>
+        <a href="https://share.google/IKSWtX1g9yGq4Bhkq" target="_blank" rel="noopener" class="btn ghost" data-en="★ Google Reviews" data-es="★ Reseñas en Google">★ Google Reviews</a>
+      </div>
+    </div>
+    <iframe src="https://www.google.com/maps?q=Trust+Auto+Group,+479+Broadway,+Lawrence,+MA+01841&output=embed" loading="lazy" title="Map"></iframe>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="logo-light.png" alt="Trust Auto Group">
+  <div class="soc foot"><a href="https://www.facebook.com/share/1D3bscEWTW/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></a><a href="https://instagram.com/trustautogroupmass" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a></div>
+  <p>479 Broadway, Lawrence, MA 01841 · (351) 204-7211</p>
+  <p style="margin-top:8px">© <span id="yr"></span> Trust Auto Group · Website by DJ Services</p>
+</div></footer>
+
+<a href="https://wa.me/19293969851?text=Hi%2C%20I%27m%20interested%20in%20a%20car%20from%20Trust%20Auto%20Group" target="_blank" rel="noopener" class="float wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 7.8 19.5z"/><path d="M9 8.5c0 3 2.5 6.5 6 6.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+<a href="tel:+13512047211" class="float" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+let lang='en';
+function toggleLang(){setLang(lang==='en'?'es':'en')}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('.lang-toggle button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  try{localStorage.setItem('tag-lang',lang)}catch(e){}
+  document.querySelectorAll('[data-'+lang+']').forEach(el=>el.textContent=el.dataset[lang]);
+  document.querySelectorAll('[data-ph-'+lang+']').forEach(el=>el.placeholder=el.dataset['ph'+lang[0].toUpperCase()+lang[1]]);
+  renderCars();
+}
+// ===== LEADS → Google Sheet CRM. Paste the Apps Script Web App URL here: =====
+const LEAD_URL = "PASTE_WEB_APP_URL_HERE";
+async function postLead(data){
+  if(!LEAD_URL.startsWith('https://')) throw new Error('no url');
+  await fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
+}
+function msg(id,ok){const el=document.getElementById(id);el.className='fmsg '+(ok?'ok':'err');
+  el.textContent=ok?(lang==='es'?'¡Recibido! Te contactamos pronto.':'Got it! We\'ll contact you shortly.'):(lang==='es'?'No se pudo enviar. Llámanos al (351) 204-7211.':'Could not send. Please call (351) 204-7211.');}
+async function sendTrade(e){
+  e.preventDefault();const f=e.target,btn=f.querySelector('button');const g=id=>document.getElementById(id).value;
+  const data={type:'Trade-In',name:g('n'),phone:g('p'),vehicle:g('v'),mileage:g('m'),message:g('x'),website:g('hp')};
+  btn.disabled=true;
+  try{await postLead(data);msg('tmsg',true);f.reset();}
+  catch(err){
+    if(!LEAD_URL.startsWith('https://')){window.location.href='mailto:Trustautogroupma@gmail.com?subject='+encodeURIComponent('Trade-In Request - '+data.vehicle)+'&body='+encodeURIComponent(`Name: ${data.name}\nPhone: ${data.phone}\nVehicle: ${data.vehicle}\nMileage: ${data.mileage}\nNotes: ${data.message}`);}
+    else msg('tmsg',false);}
+  btn.disabled=false;
+}
+async function sendAsk(e){
+  e.preventDefault();const f=e.target,btn=f.querySelector('button');const g=id=>document.getElementById(id).value;const c=CARS[cur];
+  const data={type:'Car Inquiry',name:g('an'),phone:g('ap'),vehicle:c.title+' ('+c.price+')',mileage:c.miles||'',message:g('am'),website:g('ahp')};
+  btn.disabled=true;
+  try{await postLead(data);msg('amsg',true);f.reset();}
+  catch(err){
+    if(!LEAD_URL.startsWith('https://')){window.location.href='sms:+13512047211?&body='+encodeURIComponent(`Hi, I'm ${data.name} (${data.phone}). Interested in the ${c.title}. ${data.message}`);}
+    else msg('amsg',false);}
+  btn.disabled=false;
+}
+
+
+// ===== INVENTORY: edit cars here =====
+const CARS=[{
+  title:"2019 Hyundai Santa Fe AWD",
+  miles:"63,744 mi",
+  price:"$13,800",
+  badge:{en:"Warranty Included",es:"Garantía Incluida"},
+  chips:["Clean Title","AWD","Brand New Tires","New Brakes","Apple CarPlay","Backup Camera","Push Button Start","Power Seats","Ice-Cold A/C","Ready to Register"],
+  desc:{en:"2019 Hyundai Santa Fe with all-wheel drive. Brand new tires and brakes, all set to be registered. Warranty included.\n\n• Power seats\n• Push button start\n• Power windows, locks and mirrors\n• Apple CarPlay\n• AM/FM radio\n• Ice-cold A/C\n• Backup camera",
+        es:"Hyundai Santa Fe 2019 con tracción AWD. Gomas y frenos nuevos, lista para registrar. Garantía incluida.\n\n• Asientos eléctricos\n• Encendido con botón\n• Ventanas, seguros y espejos eléctricos\n• Apple CarPlay\n• Radio AM/FM\n• A/C bien frío\n• Cámara de reversa"},
+  dir:"cars/santafe/", photos:12
+},{
+  title:"2020 Honda Fit LX",
+  miles:"45,878 mi",
+  price:"$11,700",
+  badge:{en:"Warranty Included",es:"Garantía Incluida"},
+  chips:["Automatic","Great Tires & Brakes","Needs Nothing"],
+  desc:{en:"2020 Honda Fit LX in mint condition. Runs like new, great tires and brakes, needs nothing.\n\nRebuilt title due to a small event on record: only a fender and a headlight were replaced.\n\nFull bumper-to-bumper warranty included on any issue.",
+        es:"Honda Fit LX 2020 en condición impecable. Corre como nuevo, buenas gomas y frenos, no necesita nada.\n\nTítulo reconstruido por un pequeño evento en el récord: solo se reemplazaron un guardafango y un foco.\n\nIncluye garantía completa bumper-to-bumper en cualquier problema."},
+  dir:"cars/fit/", photos:9
+},{
+  title:"2020 GMC Acadia AT4",
+  miles:"106,278 mi",
+  price:"$19,800",
+  badge:{en:"Warranty Included",es:"Garantía Incluida"},
+  chips:["Clean Title","AWD","3.6L V6","3rd Row","New Tires & Brakes","Remote Start","Backup Camera","Navigation","Front & Rear Sensors","Hands-Free Liftgate","Power Seats","Apple CarPlay","Android Auto"],
+  desc:{en:"Clean title 2020 Acadia AT4 with all-wheel drive and the 3.6L V6. Original factory paint, new tires and brakes, and maintenance up to date.\n\n• Third-row seating\n• Power seats\n• Front and rear parking sensors\n• Backup camera\n• Navigation system\n• Hands-free liftgate\n• Factory remote start\n\nFully equipped and ready to go! Warranty included.",
+        es:"Acadia AT4 2020 con título limpio, tracción AWD y motor 3.6L V6. Pintura original de fábrica, gomas y frenos nuevos, y mantenimiento al día.\n\n• Tercera fila de asientos\n• Asientos eléctricos\n• Sensores de parqueo delanteros y traseros\n• Cámara de reversa\n• Sistema de navegación\n• Baúl manos libres\n• Encendido remoto de fábrica\n\n¡Full equipo y lista para manejar! Garantía incluida."},
+  dir:"cars/acadia/", photos:13
+},{
+  title:"2016 Honda CR-V AWD",
+  miles:"178,000 mi",
+  price:"$9,900",
+  badge:{en:"Warranty Included",es:"Garantía Incluida"},
+  chips:["Clean Title","AWD","Automatic","Tow Hitch","Cloth Seats","Spare Tire"],
+  desc:{en:"Clean title. Reliable Honda CR-V with all-wheel drive, automatic transmission and a tow hitch. Roomy cargo area, clean interior and a great price for a dependable SUV. Warranty included.",
+        es:"Título limpio. Honda CR-V confiable con tracción AWD, transmisión automática y enganche para remolque. Baúl amplio, interior limpio y un gran precio para una SUV confiable. Garantía incluida."},
+  dir:"cars/crv/", photos:13
+},{
+  title:"2012 Nissan Rogue SV AWD",
+  miles:"76,481 mi",
+  price:"$4,500",
+  badge:{en:"Warranty Included",es:"Garantía Incluida"},
+  chips:["Clean Title","AWD","Low Miles","New Tires","New Brakes","Alloy Wheels","Maintenance Up to Date"],
+  desc:{en:"Clean title 2012 Nissan Rogue SV with all-wheel drive and only 76K miles. New tires, new brakes, alloy wheels and maintenance up to date. A great deal on a reliable SUV! Warranty included.",
+        es:"Nissan Rogue SV 2012 con título limpio, tracción AWD y solo 76K millas. Gomas nuevas, frenos nuevos, aros de magnesio y mantenimiento al día. ¡Una gran oportunidad! Garantía incluida."},
+  dir:"cars/rogue/", photos:12
+}];
+// Honda Fit goes last in the inventory
+{const i=CARS.findIndex(c=>c.dir==='cars/fit/');if(i>-1)CARS.push(...CARS.splice(i,1));}
+const pics=c=>Array.from({length:c.photos},(_,i)=>c.dir+String(i+1).padStart(2,'0')+'.jpg');
+function renderCars(){
+  document.getElementById('cars').innerHTML=CARS.map((c,i)=>`<div class="car" onclick="openCar(${i})">
+    <div class="ph"><img src="${pics(c)[0]}" alt="${c.title}" loading="lazy">${c.badge?`<span class="badge">${c.badge[lang]}</span>`:''}${c.chips.includes('Clean Title')?`<span class="badge b2">${lang==='es'?'Título Limpio':'Clean Title'}</span>`:''}<span class="pc">📷 ${c.photos}</span></div>
+    <div class="info2"><h3>${c.title}</h3><div class="miles">${c.miles||'&nbsp;'}</div>
+    <div class="chips">${c.chips.filter(x=>x!=='Clean Title').slice(0,4).map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="row2"><span class="price">${lang==='es'&&c.price==='Call for Price'?'Llama Para Precio':c.price}</span><span class="more">${lang==='es'?'Ver Fotos →':'View Photos →'}</span></div></div></div>`).join('');
+}
+let cur=0,idx=0;
+function openCar(i){cur=i;idx=0;const c=CARS[i];
+  document.getElementById('mtitle').textContent=c.title;
+  document.getElementById('mmiles').textContent=c.miles;
+  document.getElementById('mprice').textContent=lang==='es'&&c.price==='Call for Price'?'Llama Para Precio':c.price;
+  document.getElementById('mchips').innerHTML=c.chips.map(x=>`<span>${x}</span>`).join('');
+  document.getElementById('mdesc').textContent=c.desc[lang];
+  document.getElementById('mtext').href='sms:+13512047211?&body='+encodeURIComponent('Hi, I\'m interested in the '+c.title+(c.miles?' ('+c.miles+')':''));
+  document.getElementById('mthumbs').innerHTML=pics(c).map((p,j)=>`<img src="${p}" onclick="show(${j})" alt="">`).join('');
+  document.getElementById('mwa').href='https://wa.me/19293969851?text='+encodeURIComponent((lang==='es'?'Hola, me interesa el ':'Hi, I\'m interested in the ')+c.title+(c.price?' ('+c.price+')':''));
+  document.getElementById('amsg').textContent='';
+  show(0);document.getElementById('modal').classList.add('on');document.body.style.overflow='hidden';}
+function show(j){const p=pics(CARS[cur]);idx=(j+p.length)%p.length;
+  document.getElementById('mimg').src=p[idx];document.getElementById('mcnt').textContent=(idx+1)+' / '+p.length;
+  document.querySelectorAll('#mthumbs img').forEach((t,k)=>t.classList.toggle('on',k===idx));}
+function step(d){show(idx+d)}
+function closeCar(){document.getElementById('modal').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(!document.getElementById('modal').classList.contains('on'))return;if(e.key==='Escape')closeCar();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let tx=0;const g=()=>document.querySelector('.gal');
+document.addEventListener('touchstart',e=>{if(e.target.closest('.gal'))tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(!e.target.closest('.gal'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
+renderCars();
+document.querySelectorAll('.lang-toggle button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==lang)setLang(b.dataset.lang)}));
+{let s=null;try{s=localStorage.getItem('tag-lang')}catch(e){}
+ const start=s||((navigator.language||'en').toLowerCase().startsWith('es')?'es':'en');
+ if(start!==lang)setLang(start);}
+</script>
+</body>
+</html>
